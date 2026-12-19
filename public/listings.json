@@ -1,0 +1,5 @@
+[
+  {"id":"F2F-0001","event":"Sample: Olivia Rodrigo","show_date":"2027-06-12","city":"Denver, CO","section":"112","row":"8","seats":"5-6","ticket_count":2,"price_per_ticket":145,"transfer_method":"Ticketmaster","status":"available","sample":true},
+  {"id":"F2F-0002","event":"Sample: Zach Bryan","show_date":"2027-07-03","city":"Kansas City, MO","section":"Floor B","row":"14","seats":"21","ticket_count":1,"price_per_ticket":120,"transfer_method":"AXS","status":"available","sample":true},
+  {"id":"F2F-0003","event":"Sample: Noah Kahan","show_date":"2027-05-22","city":"Chicago, IL","section":"204","row":"3","seats":"9-12","ticket_count":4,"price_per_ticket":98,"transfer_method":"Ticketmaster","status":"sold","sample":true}
+]

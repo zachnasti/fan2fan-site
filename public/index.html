@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fan2Fan Ticket Exchange</title>
+<meta name="claude:search" content="Landing website for a fan-to-fan concert ticket resale community. Visitors browse screened ticket listings, submit tickets to sell through a seller form, or request tickets through a buyer form; all sales use PayPal Goods and Services. Bold blue and yellow design with a large ticket-stub hero, like a small ticket marketplace or exchange site.">
+<meta name="description" content="Fan2Fan Ticket Exchange: fans reselling tickets to fans. Every listing is screened by admins, and every sale is paid through PayPal Goods & Services.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top"><i></i>Fan2Fan</a>
+    <nav>
+      <a href="#listings">Listings</a>
+      <a href="#how">How it works</a>
+      <a href="#sell">Sell</a>
+      <a href="#buy">Buy</a>
+      <a href="#rules">Rules</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Fan-to-fan tickets, paid the safe way.</h1>
+      <p>Fan2Fan Ticket Exchange connects fans who can't make a show with fans who want to go. Admins screen every listing before it goes up, and every sale is paid through PayPal Goods &amp; Services.</p>
+      <div class="btns">
+        <a class="btn sun" href="#listings">See listings</a>
+        <a class="btn ghost" href="#sell">Sell your tickets</a>
+      </div>
+    </div>
+    <div id="hero-stub"></div>
+  </div>
+</div>
+
+<section id="listings">
+  <div class="wrap">
+    <h2>Screened listings</h2>
+    <p class="lead">These are the same listings posted in our Facebook group. Found the one you want? Tap "Request these" and we'll connect you with the seller.</p>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search artist, city or section" aria-label="Search listings">
+      <select id="show" aria-label="Which listings">
+        <option value="available">Available</option>
+        <option value="all">All, including sold</option>
+      </select>
+    </div>
+    <div class="grid" id="grid"><p class="empty">Loading listings…</p></div>
+  </div>
+</section>
+
+<section id="how" class="alt">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="lead">Nobody posts directly, which keeps scam posts out. Admins check each submission, then post it here and in the Facebook group.</p>
+    <ol class="steps">
+      <li><b>Seller submits</b>Sellers fill out the seller form with their show, seats, price and transfer method.</li>
+      <li><b>Admins screen</b>We review each submission before anything goes live.</li>
+      <li><b>Listing goes up</b>Approved tickets appear here and in the Facebook group with the same details.</li>
+      <li><b>Buyer connects</b>Buyers send the buyer form, we introduce both sides, and payment goes through PayPal Goods &amp; Services.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="forms">
+  <div class="wrap">
+    <div class="forms">
+      <div id="sell"></div>
+      <div id="buy"></div>
+    </div>
+  </div>
+</section>
+
+<section id="rules" class="alt">
+  <div class="wrap">
+    <h2>Group rules</h2>
+    <ul class="rules">
+      <li><b>PayPal Goods &amp; Services only</b>Never Friends &amp; Family, Zelle, Venmo or Cash App. Goods &amp; Services gives buyers purchase protection.</li>
+      <li><b>Only admins post</b>Members can't post listings. Submit tickets through the seller form instead.</li>
+      <li><b>Every listing is screened</b>Admins review submissions before they go up here or in the group.</li>
+      <li><b>Transfer through the ticketing app</b>Tickets move by official transfer, such as Ticketmaster, AXS or SeatGeek. No screenshots or PDFs.</li>
+    </ul>
+  </div>
+</section>
+
+<div class="band">
+  <div class="wrap">
+    <h2>Join the Facebook group</h2>
+    <a class="btn blue" id="fb-link" href="#">Open Fan2Fan on Facebook</a>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Fan2Fan Ticket Exchange</span>
+    <span>An independent fan community. Not affiliated with any artist, venue, PayPal or ticketing company.</span>
+  </div>
+</footer>
+
+
+<script src="schema.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id), E = F2F.esc;
+  $("yr").textContent = new Date().getFullYear();
+  const FB_GROUP_URL = ""; // add the group link once it exists
+  if (FB_GROUP_URL) $("fb-link").href = FB_GROUP_URL; else $("fb-link").textContent = "Facebook group opening soon";
+
+  // ---- Forms, drawn from the shared field list ----
+  const field = (f, form) => {
+    const id = form + "-" + f.name, req = f.required ? " required" : "";
+    if (f.type === "checkbox")
+      return `<label class="check full"><input type="checkbox" id="${id}" name="${f.name}" value="yes"${req}>${E(f.label)}</label>`;
+    if (f.type === "select")
+      return `<label>${E(f.label)}<select id="${id}" name="${f.name}"${req}><option value="">Choose…</option>${f.options.map(o => `<option>${E(o)}</option>`).join("")}</select></label>`;
+    const extra = f.type === "number" ? ` min="1" step="${f.name === "ticket_count" ? 1 : "any"}" inputmode="decimal"` : "";
+    const full = f.name === "event" || f.name === "fb_profile" ? " full" : "";
+    return `<label class="${full.trim()}">${E(f.label)}<input id="${id}" name="${f.name}" type="${f.type}"${extra}${req}></label>`;
+  };
+  const drawForm = (wrap, name, title, intro, fields, button) => {
+    $(wrap).innerHTML = `<form class="f2f" name="${name}" id="form-${name}" novalidate>
+      <h3>${title}</h3><p class="note">${intro}</p>
+      <input type="hidden" name="form-name" value="${name}">
+      <p class="hidden"><label>Leave empty<input name="bot-field" id="${name}-bot"></label></p>
+      ${name === "buy" ? `<input type="hidden" name="listing_ref" id="buy-listing_ref">` : ""}
+      ${fields.map(f => field(f, name)).join("")}
+      <button class="btn blue full" type="submit">${button}</button>
+      <p class="status" id="${name}-status" role="status"></p>
+    </form>`;
+  };
+  drawForm("sell", "sell", "Sell your tickets",
+    "Tell us about your tickets. Admins review every submission before it's posted. Your name and profile are never shown publicly.",
+    F2F.sellerFields, "Submit for screening");
+  drawForm("buy", "buy", "Find tickets",
+    "Tell us what you're looking for. We'll connect you with a screened seller.",
+    F2F.buyerFields, "Send request");
+
+  const submit = async e => {
+    e.preventDefault();
+    const form = e.target, st = $(form.name + "-status");
+    if (!form.checkValidity()) { form.reportValidity(); st.className = "status bad"; st.textContent = "Please fill in every field."; return; }
+    st.className = "status"; st.textContent = "Sending…";
+    try {
+      const r = await fetch("/api/submit", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))) });
+      const res = await r.json().catch(() => ({}));
+      if (!r.ok) { st.className = "status bad"; st.textContent = res.error || "Something went wrong. Please try again."; return; }
+      form.reset();
+      st.className = "status ok";
+      st.textContent = form.name === "sell" ? "Thanks! Your tickets are in for screening. We'll message you on Facebook." : "Thanks! We'll message you on Facebook when we find a match.";
+    } catch {
+      st.className = "status bad";
+      st.textContent = "This couldn't be sent. This preview isn't hosted yet, so forms don't send.";
+    }
+  };
+  $("form-sell").addEventListener("submit", submit);
+  $("form-buy").addEventListener("submit", submit);
+
+  // ---- Listings ----
+  let all = [];
+  const seat = l => `Sec ${E(l.section)} · Row ${E(l.row)} · Seats ${E(l.seats)}`;
+  const card = l => `<article class="card${l.status === "sold" ? " sold" : ""}">
+      <div class="top"><span>${E(l.id)}</span><span class="badge">${l.status === "sold" ? "Sold" : l.sample ? "Sample" : "Available"}</span></div>
+      <h3>${E(l.event)}</h3>
+      <div>${E(l.city)} · ${E(F2F.fmtDate(l.show_date))}</div>
+      <div class="seat">${seat(l)}</div>
+      <div class="price">${E(F2F.fmtPrice(l.price_per_ticket))} <small>per ticket · ${E(F2F.ticketWord(l.ticket_count))} · ${E(l.transfer_method)}</small></div>
+      ${l.status === "sold" ? "" : `<button class="btn blue" type="button" data-req="${E(l.id)}">Request these</button>`}
+    </article>`;
+  const render = () => {
+    const q = $("q").value.trim().toLowerCase(), showAll = $("show").value === "all";
+    const rows = all.filter(l => (showAll || l.status !== "sold") &&
+      (!q || [l.event, l.city, l.section, l.id].join(" ").toLowerCase().includes(q)));
+    $("grid").innerHTML = rows.length ? rows.map(card).join("") :
+      `<p class="empty">${all.length ? "No listings match that search." : "No listings right now. Check back soon, or send the buyer form and we'll look for you."}</p>`;
+  };
+  const stub = l => {
+    if (!l) { $("hero-stub").innerHTML = ""; return; }
+    $("hero-stub").innerHTML = `<div class="stub" aria-label="Featured listing">
+      <div class="main"><span class="tag">${l.sample ? "Sample listing" : "Featured listing"}</span>
+        <div class="ev">${E(l.event)}</div>
+        <div class="meta">${E(l.city)} · ${E(F2F.fmtDate(l.show_date))}</div>
+        <dl><div><dt>Section</dt><dd>${E(l.section)}</dd></div><div><dt>Row</dt><dd>${E(l.row)}</dd></div><div><dt>Seats</dt><dd>${E(l.seats)}</dd></div></dl>
+      </div>
+      <div class="side"><span>${E(F2F.ticketWord(l.ticket_count))}</span><b>${E(F2F.fmtPrice(l.price_per_ticket))}</b><span>each</span><small>PayPal G&amp;S</small></div>
+    </div>`;
+  };
+  const prefill = id => {
+    const l = all.find(x => x.id === id); if (!l) return;
+    for (const k of ["event", "show_date", "city", "ticket_count"]) { const el = $("buy-" + k); if (el) el.value = l[k]; }
+    $("buy-listing_ref").value = l.id;
+    $("buy-status").className = "status"; $("buy-status").textContent = "Requesting listing " + l.id + ".";
+  };
+  $("grid").addEventListener("click", e => {
+    const b = e.target.closest("[data-req]"); if (!b) return;
+    prefill(b.dataset.req); $("buy").scrollIntoView(); $("buy-buyer_name").focus({ preventScroll: true });
+  });
+  $("q").addEventListener("input", render);
+  $("show").addEventListener("change", render);
+
+  // Live listings come from the site's database; listings.json holds samples for the preview only.
+  fetch("/api/listings").then(r => r.ok ? r.json() : Promise.reject()).catch(() => fetch("listings.json").then(r => r.json())).then(d => {
+    all = Array.isArray(d) ? d : [];
+    all.sort((a, b) => String(a.show_date).localeCompare(String(b.show_date)));
+    render(); stub(all.find(l => l.status !== "sold"));
+    const ref = new URLSearchParams(location.search).get("listing");
+    if (ref) prefill(ref);
+  }).catch(() => { $("grid").innerHTML = `<p class="empty">Listings couldn't load. Please refresh.</p>`; });
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
